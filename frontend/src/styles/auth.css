@@ -6,16 +6,16 @@
 }
 
 .auth-form {
-  background: #18181b;
+  background: var(--surface);
   padding: 40px;
   border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  box-shadow: var(--shadow-md);
   width: 100%;
   max-width: 420px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 18px;
+  border: 1px solid var(--separator);
   position: relative;
   overflow: hidden;
 }
@@ -27,7 +27,7 @@
   left: -50%;
   width: 200%;
   height: 4px;
-  background: linear-gradient(90deg, transparent, #f97316, transparent);
+  background: linear-gradient(90deg, var(--navy), var(--orange), var(--navy));
   animation: shimmer 3s infinite linear;
 }
 
@@ -39,37 +39,43 @@
 .auth-form h2 {
   text-align: center;
   font-size: 2rem;
-  color: #fff;
-  margin-bottom: 10px;
+  color: var(--navy);
+  margin-bottom: 8px;
 }
 
 .auth-form input {
-  padding: 15px;
-  background: #09090b;
-  border: 1px solid #27272a;
+  padding: 14px;
+  background: var(--search-bg);
+  border: 1px solid var(--separator);
   border-radius: 8px;
   font-size: 15px;
-  color: #fff;
+  color: var(--navy);
   outline: none;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+}
+
+.auth-form input::placeholder {
+  color: var(--text-muted);
 }
 
 .auth-form input:focus {
-  border-color: #f97316;
-  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2);
+  background: var(--surface);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(244, 90, 10, 0.14);
 }
 
 .auth-form p {
   text-align: center;
-  margin-top: 15px;
-  color: #a1a1aa;
+  margin-top: 10px;
+  color: var(--text-muted);
 }
 
 .auth-form a {
-  color: #f97316;
+  color: var(--orange);
   font-weight: 600;
 }
 
 .auth-form a:hover {
+  color: var(--orange-hover);
   text-decoration: underline;
 }

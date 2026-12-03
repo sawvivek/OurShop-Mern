@@ -34,63 +34,77 @@ const AdminDashboard = () => {
     fetchStats();
   }, [user, navigate]);
 
+  if (!user || user.role !== 'admin') return null;
+
   const cardStyle = {
-    padding: '25px',
-    background: '#18181b',
-    border: '1px solid rgba(255, 255, 255, 0.05)',
-    borderRadius: '12px',
-    boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
+    padding: '24px',
+    background: '#FFFFFF',
+    border: '1px solid #E5E7EB',
+    borderRadius: '14px',
+    boxShadow: '0 4px 16px rgba(17, 34, 56, 0.05)',
     textAlign: 'center',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
-    gap: '10px'
+    gap: '8px'
   };
 
   const numberStyle = {
-    fontSize: '2.5rem',
+    fontSize: '2.4rem',
     fontWeight: '700',
-    color: '#f97316'
+    color: '#112238'
   };
 
   return (
-    <div style={{ padding: '20px', maxWidth: '1000px', margin: '0 auto' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '5px' }}>
-        <img src="/ShopNestLogo.png" alt="Logo" style={{ height: '40px', width: '40px', borderRadius: '8px', objectFit: 'cover', filter: 'drop-shadow(0 0px 10px rgba(249, 115, 22, 0.3))' }} />
-        <h2 style={{ margin: 0 }}>Admin Dashboard</h2>
+    <div style={{ padding: '10px 0', maxWidth: '1040px', margin: '0 auto' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '6px' }}>
+        <img
+          src="/OurShopLogo.png"
+          alt="Logo"
+          style={{
+            height: '42px',
+            width: '42px',
+            borderRadius: '10px',
+            objectFit: 'cover',
+            boxShadow: '0 4px 14px rgba(17, 34, 56, 0.16)'
+          }}
+        />
+        <h2 style={{ margin: 0, color: '#112238' }}>Admin Dashboard</h2>
       </div>
-      <p style={{ color: '#a1a1aa', marginBottom: '30px', fontSize: '1.1rem' }}>Welcome back, <span style={{color: '#fff'}}>{user?.name}</span></p>
-      
+      <p style={{ color: '#64748B', marginBottom: '28px', fontSize: '1.05rem' }}>
+        Welcome back, <span style={{ color: '#112238', fontWeight: 600 }}>{user?.name}</span>
+      </p>
+
       {stats ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '20px' }}>
           <div style={cardStyle}>
-            <h4 style={{ color: '#a1a1aa', fontSize: '1rem' }}>Total Orders</h4>
+            <h4 style={{ color: '#64748B', fontSize: '0.95rem', marginBottom: 0 }}>Total Orders</h4>
             <div style={numberStyle}>{stats.totalOrders}</div>
           </div>
           <div style={cardStyle}>
-            <h4 style={{ color: '#a1a1aa', fontSize: '1rem' }}>Total Products</h4>
+            <h4 style={{ color: '#64748B', fontSize: '0.95rem', marginBottom: 0 }}>Total Products</h4>
             <div style={numberStyle}>{stats.totalProducts}</div>
           </div>
           <div style={cardStyle}>
-            <h4 style={{ color: '#a1a1aa', fontSize: '1rem' }}>Total Users</h4>
+            <h4 style={{ color: '#64748B', fontSize: '0.95rem', marginBottom: 0 }}>Total Users</h4>
             <div style={numberStyle}>{stats.totalUsers}</div>
           </div>
           <div style={cardStyle}>
-            <h4 style={{ color: '#a1a1aa', fontSize: '1rem' }}>Total Revenue</h4>
-            <div style={numberStyle}>₹{stats.totalRevenue.toFixed(2)}</div>
+            <h4 style={{ color: '#64748B', fontSize: '0.95rem', marginBottom: 0 }}>Total Revenue</h4>
+            <div style={numberStyle}>₹{Number(stats.totalRevenue).toFixed(2)}</div>
           </div>
         </div>
       ) : (
-        <div style={{ textAlign: 'center', margin: '50px 0', color: '#f97316' }}>Loading metrics...</div>
+        <div style={{ textAlign: 'center', margin: '50px 0', color: '#F45A0A', fontWeight: 600 }}>Loading metrics...</div>
       )}
 
-      <div style={{ marginTop: '40px', padding: '30px', background: '#18181b', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
-        <h3 style={{ marginBottom: '25px', color: '#f97316' }}>Administrative Controls</h3>
-        <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+      <div className="surface-card" style={{ marginTop: '36px', padding: '28px' }}>
+        <h3 style={{ marginBottom: '22px', color: '#112238' }}>Administrative Controls</h3>
+        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
           <button className="btn" onClick={() => navigate('/admin/add-product')}>+ Add Product</button>
-          <button className="btn" onClick={() => navigate('/admin/products')} style={{ background: '#3f3f46' }}>📦 Manage Products</button>
-          <button className="btn" onClick={() => navigate('/admin/orders')} style={{ background: '#3f3f46' }}>🚚 Manage Orders</button>
-          <button className="btn" onClick={() => navigate('/admin/users')} style={{ background: '#3f3f46' }}>👥 Users Directory</button>
+          <button className="btn btn-secondary" onClick={() => navigate('/admin/products')}>📦 Manage Products</button>
+          <button className="btn" onClick={() => navigate('/admin/orders')}>🚚 Manage Orders</button>
+          <button className="btn btn-secondary" onClick={() => navigate('/admin/users')}>👥 Users Directory</button>
         </div>
       </div>
     </div>

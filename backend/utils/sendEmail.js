@@ -1,17 +1,17 @@
-const nodemailer = require('nodemailer');
+const nodemailer = require("nodemailer");
 
 const sendEmail = async ({ email, subject, message }) => {
   try {
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      service: "gmail",
       auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_PASS, // App Password mapping
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS, // App Password mapping
       },
     });
 
     const mailOptions = {
-      from: `"ShopNest Support" <${process.env.GMAIL_USER}>`,
+      from: `"OurShop Support" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: subject,
       html: message,

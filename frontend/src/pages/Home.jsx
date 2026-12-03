@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import HeroCarousel from '../components/HeroCarousel';
 import ProductCard from '../components/ProductCard';
+import '../styles/product.css';
 
 const Home = () => {
   const [products, setProducts] = useState([]);
@@ -10,7 +12,11 @@ const Home = () => {
       try {
         const res = await fetch('/api/products');
         const data = await res.json();
-        setProducts(data.slice(0, 4)); // Featured products
+        if (res.ok && Array.isArray(data)) {
+          setProducts(data.slice(0, 4));
+        } else {
+          setProducts([]);
+        }
       } catch (error) {
         console.error(error);
       } finally {
@@ -22,13 +28,14 @@ const Home = () => {
 
   return (
     <div className="home-container">
-      <div className="hero-banner">
-        <h1>Welcome to ShopNest</h1>
-        <p>Discover the best products at unbeatable prices.</p>
-      </div>
-      <h2>Featured Products</h2>
+      <HeroCarousel />
+      <h2 className="section-heading">Featured Products</h2>
       {loading ? (
-        <div>Loading...</div>
+        <div style={{ color: '#F45A0A', fontWeight: 600 }}>Loading featured products...</div>
+      ) : products.length === 0 ? (
+        <div className="surface-card" style={{ padding: '32px', textAlign: 'center', color: '#64748B' }}>
+          No products available right now.
+        </div>
       ) : (
         <div className="product-grid">
           {products.map((product) => (

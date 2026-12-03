@@ -1,36 +1,39 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer style={{
-      background: '#09090b',
-      borderTop: '1px solid rgba(255, 255, 255, 0.05)',
-      padding: '40px 20px',
-      marginTop: 'auto'
-    }}>
-      <div style={{
-        maxWidth: '1200px',
-        margin: '0 auto',
-        display: 'flex',
-        flexWrap: 'wrap',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        gap: '20px'
-      }}>
-        <div>
-          <h3 style={{ color: '#f97316', marginBottom: '10px' }}>ShopNest</h3>
-          <p style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>Premium E-Commerce Platform.</p>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-top">
+          <div>
+            <h3 className="footer-heading">
+              OurShop<span className="footer-accent-dot">.</span>
+            </h3>
+            <p className="footer-desc">Premium E-Commerce Platform.</p>
+          </div>
+
+          <div className="footer-links">
+            <NavLink to="/about" className={({ isActive }) => `footer-link ${isActive ? 'active' : ''}`}>
+              About Us
+            </NavLink>
+            <NavLink to="/return" className={({ isActive }) => `footer-link ${isActive ? 'active' : ''}`}>
+              Return Policy
+            </NavLink>
+            <NavLink to="/disclaimer" className={({ isActive }) => `footer-link ${isActive ? 'active' : ''}`}>
+              Disclaimer
+            </NavLink>
+          </div>
         </div>
-        
-        <div style={{ display: 'flex', gap: '20px' }}>
-          <Link to="/about" style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>About Us</Link>
-          <Link to="/return" style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>Return Policy</Link>
-          <Link to="/disclaimer" style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>Disclaimer</Link>
-        </div>
-        
-        <div style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>
-          &copy; {new Date().getFullYear()} ShopNest. All rights reserved.
+
+        <div className="footer-bottom">
+          <div>
+            <span className="footer-accent-bar" aria-hidden="true" />
+            Built for fast, clean shopping.
+          </div>
+          <div>
+            &copy; {new Date().getFullYear()} OurShop. All rights reserved.
+          </div>
         </div>
       </div>
     </footer>

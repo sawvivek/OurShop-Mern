@@ -25,7 +25,10 @@ const Cart = () => {
     <div className="cart-container">
       <h2>Shopping Cart</h2>
       {cartItems.length === 0 ? (
-        <p>Your cart is empty. <Link to="/shop">Go Shopping</Link></p>
+        <div className="surface-card" style={{ padding: '40px', textAlign: 'center' }}>
+          <p style={{ color: '#64748B', fontSize: '1.1rem', marginBottom: '20px' }}>Your cart is currently empty.</p>
+          <Link to="/shop" className="btn">Go Shopping</Link>
+        </div>
       ) : (
         <div className="cart-layout">
           <div className="cart-items">
@@ -34,7 +37,7 @@ const Cart = () => {
                 <img src={item.imageUrl} alt={item.name} className="cart-item-image" />
                 <div className="cart-item-details">
                   <h4>{item.name}</h4>
-                  <p>₹{item.price}</p>
+                  <p className="cart-item-price">₹{Number(item.price).toFixed(2)}</p>
                   <div className="qty-controls">
                     <button onClick={() => handleUpdateQty(item, item.qty - 1)}>-</button>
                     <span>{item.qty}</span>
@@ -46,7 +49,7 @@ const Cart = () => {
             ))}
           </div>
           <div className="cart-summary">
-            <h3>Total: ₹{totalPrice.toFixed(2)}</h3>
+            <h3>Total: <span style={{ color: '#F45A0A' }}>₹{totalPrice.toFixed(2)}</span></h3>
             <button onClick={() => navigate('/checkout')} className="btn btn-checkout">Proceed to Checkout</button>
           </div>
         </div>

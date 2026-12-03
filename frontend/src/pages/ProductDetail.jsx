@@ -15,9 +15,14 @@ const ProductDetail = () => {
       try {
         const res = await fetch(`/api/products/${id}`);
         const data = await res.json();
-        setProduct(data);
+        if (res.ok && data && data._id) {
+          setProduct(data);
+        } else {
+          setProduct(null);
+        }
       } catch (error) {
         console.error(error);
+        setProduct(null);
       } finally {
         setLoading(false);
       }
@@ -38,15 +43,24 @@ const ProductDetail = () => {
     }
   };
 
-  if (loading) return <div style={{ textAlign: 'center', margin: '100px', color: '#f97316' }}>Loading Product...</div>;
-  if (!product) return <div style={{ textAlign: 'center', margin: '100px', color: '#ef4444' }}>Product Not Found</div>;
+  if (loading) return <div style={{ textAlign: 'center', margin: '100px', color: '#F45A0A', fontWeight: 600 }}>Loading Product...</div>;
+  if (!product) {
+    return (
+      <div className="surface-card" style={{ maxWidth: '520px', margin: '80px auto', padding: '40px', textAlign: 'center' }}>
+        <h3 style={{ color: '#dc2626', marginBottom: '12px' }}>Product Not Found</h3>
+        <p style={{ color: '#64748B', marginBottom: '24px' }}>The requested item could not be located.</p>
+        <Link to="/shop" className="btn">Back to Shop</Link>
+      </div>
+    );
+  }
 
   return (
-    <div className="product-detail-wrapper" style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
-      
+    <div className="product-detail-wrapper" style={{ maxWidth: '1200px', margin: '0 auto', padding: '10px 0' }}>
       {/* Breadcrumb Navigation */}
-      <div style={{ color: '#a1a1aa', marginBottom: '20px', fontSize: '0.95rem' }}>
-        <Link to="/" style={{ color: '#f97316' }}>Home</Link> / <Link to="/shop" style={{ color: '#f97316' }}>Shop</Link> / {product.category} / <span style={{ color: '#fff' }}>{product.name}</span>
+      <div style={{ color: '#64748B', marginBottom: '20px', fontSize: '0.95rem' }}>
+        <Link to="/" style={{ color: '#F45A0A', fontWeight: 600 }}>Home</Link> /{' '}
+        <Link to="/shop" style={{ color: '#F45A0A', fontWeight: 600 }}>Shop</Link> / {product.category} /{' '}
+        <span style={{ color: '#112238', fontWeight: 600 }}>{product.name}</span>
       </div>
 
       <div className="product-detail">
@@ -57,28 +71,27 @@ const ProductDetail = () => {
 
         {/* Right Side: Information Block */}
         <div className="detail-info">
-          
-          <h2 style={{ fontSize: '2.8rem', marginBottom: '10px' }}>{product.name}</h2>
+          <span className="product-category-tag">{product.category}</span>
+          <h2 style={{ fontSize: '2.5rem', marginBottom: '10px', color: '#112238' }}>{product.name}</h2>
 
-          <p className="detail-price" style={{ fontSize: '2.5rem', margin: '15px 0' }}>₹{product.price.toFixed(2)}</p>
+          <p className="detail-price" style={{ fontSize: '2.2rem', margin: '12px 0' }}>₹{Number(product.price).toFixed(2)}</p>
 
           {/* Description */}
-          <div style={{ marginBottom: '25px' }}>
-            <h4 style={{ color: '#fff', marginBottom: '10px' }}>Product Description</h4>
-            <p style={{ color: '#a1a1aa', lineHeight: '1.8' }}>{product.description}</p>
+          <div style={{ marginBottom: '24px' }}>
+            <h4 style={{ color: '#112238', marginBottom: '8px' }}>Product Description</h4>
+            <p style={{ color: '#64748B', lineHeight: '1.8', marginBottom: 0 }}>{product.description}</p>
           </div>
 
           {/* Cart & Stock Actions */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <button onClick={handleAddToCart} className="btn" style={{ flexGrow: '1', padding: '18px', fontSize: '1.2rem' }}>
+            <button onClick={handleAddToCart} className="btn" style={{ flexGrow: '1', padding: '16px', fontSize: '1.1rem' }}>
               Add to Shopping Cart
             </button>
           </div>
-          
-          <p style={{ marginTop: '20px', color: product.stock > 0 ? '#10b981' : '#ef4444', fontWeight: '600' }}>
+
+          <p style={{ marginTop: '18px', color: product.stock > 0 ? '#16a34a' : '#dc2626', fontWeight: '600', marginBottom: 0 }}>
             {product.stock > 0 ? `● In Stock (${product.stock} units available)` : `● Temporarily Out of Stock`}
           </p>
-
         </div>
       </div>
     </div>
