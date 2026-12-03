@@ -21,6 +21,55 @@
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+  U(["Customer / Admin"]) --> UI
+
+  subgraph FE["Frontend - React 18"]
+    UI("React UI Components") --> Router("React Router v6")
+    Router --> Storefront("Customer Storefront")
+    Router --> Admin("Admin Dashboard")
+    Storefront --> Redux("Redux Toolkit")
+    Storefront --> AuthCtx("AuthContext")
+    Admin --> AuthCtx
+    Redux <--> LS[("LocalStorage")]
+  end
+
+  Storefront --> API
+  Admin --> API
+
+  subgraph BE["Backend - Node.js + Express"]
+    API("REST API") --> Routes("Express Routes")
+    Routes --> MW("JWT Authentication & Admin Middleware")
+    MW --> Ctrl("Controllers")
+    Ctrl --> Models("Mongoose Models")
+  end
+
+  subgraph EXT["External Services"]
+    RZP("Razorpay Payment Gateway")
+    CLD("Cloudinary Image Storage")
+    MAIL("Nodemailer Email Service")
+  end
+
+  Ctrl <--> RZP
+  Ctrl --> CLD
+  Ctrl --> MAIL
+
+  subgraph DB["Database - MongoDB"]
+    Mongo[("MongoDB Atlas / Local")]
+    Mongo --- Orders("Orders")
+    Mongo --- Users("Users")
+    Mongo --- Products("Products")
+    Mongo --- Reviews("Reviews")
+  end
+
+  Models --> Mongo
+```
+
+---
+
 ## Features
 
 ### Customer Storefront
